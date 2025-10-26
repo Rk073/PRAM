@@ -1,0 +1,33 @@
+env_id: hopper-medium-replay-v2
+dataset_id: hopper-medium-replay-v2
+seed: 0
+device: cuda
+
+total_updates: 1000000
+eval_every: 5000
+save_every: 10000
+batch_size: 1024
+pref_batch_size: 1024
+
+hidden_dim: 256
+hidden_layers: 2
+
+gamma: 0.99
+beta_awr: 3.0
+lambda_pref: 1.0
+eta_pref: 0.5
+target_entropy_scale: -1.0
+kl_budget: 0.05
+alpha_lr: 1e-3
+tau_lr: 1e-3
+
+lr: 3e-4
+polyak: 0.995
+
+H: 10
+pref_pairs: 1000000
+pref_margin: 0.5
+prefs_path: data/prefs/hopper-medium-replay-v2_H10_pairs1000000.pt
+max_transitions: 200000
+
+run_dir: runs/hopper-medium-replay-v2

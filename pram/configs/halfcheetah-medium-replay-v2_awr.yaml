@@ -1,0 +1,36 @@
+env_id: halfcheetah-medium-replay-v2
+dataset_id: halfcheetah-medium-replay-v2
+seed: 0
+device: cuda
+
+total_updates: 1000000
+eval_every: 5000
+save_every: 10000
+batch_size: 1024
+pref_batch_size: 1024
+
+hidden_dim: 256
+hidden_layers: 2
+
+gamma: 0.99
+beta_awr: 3.0
+lambda_pref: 1.0
+eta_pref: 0.0      # disable prefs
+use_pref: false
+target_entropy_scale: -1.0
+kl_budget: 1e9     # effectively disable KL via dual
+use_kl: false
+alpha_lr: 1e-3
+tau_lr: 0.0
+
+lr: 3e-4
+polyak: 0.995
+
+H: 10
+pref_pairs: 0
+pref_margin: 0.5
+prefs_path: null
+
+run_dir: runs/halfcheetah-medium-replay-v2_awr
+max_transitions: 200000
+
